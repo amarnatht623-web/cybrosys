@@ -1,0 +1,64 @@
+<odoo>
+    <record id="inquires_model_action" model="ir.actions.act_window">
+        <field name="name">Inquires</field>
+        <field name="res_model">furniture.inquries</field>
+        <field name="view_mode">list,form</field>
+    </record>
+     <record id="inquires_model_action_list" model="ir.ui.view">
+        <field name="name">Inquires</field>
+        <field name="model">furniture.inquries</field>
+        <field name="arch" type="xml">
+                         <list string="inquires">
+                             <field name="customer_id"/>
+                         </list>
+        </field>
+     </record>
+    <record id="inquires_model_action_list1" model="ir.ui.view">
+        <field name="name">Inquires</field>
+        <field name="model">furniture.inquries</field>
+        <field name="arch" type="xml">
+            <form string="inquires">
+                <header>
+                     <button name="send_quotation" string="send quotation" class="btn-primary" type="object"/>
+                     <button name="confirm_order" string="confirm order"  type="object"/>
+                     <button name="cancel_order" string="Cancel" type="object"/>
+                     <field name="state" widget="statusbar" options="{'clickable':'1'}"
+                               statusbar_visible="Draft,Quotation Sent,Confirmed,Cancelled"/>
+                </header>
+                 <sheet>
+                    <group>
+                        <h1><field name="inquery_number" colspan="8" style="width: 100%"/></h1>
+                     </group>
+                     <group>
+                            <field name="customer_id"/>
+                            <field name="phone_no"/>
+                            <field name="email"/>
+                            <field name="inquery_date"/>
+                            <field name="expected_date"/>
+                    </group>
+                        <notebook>
+                            <page string="furniture">
+                                <field name="line_ids" >
+                                    <list editable="bottom">
+                                        <field name="product_name"/>
+                                        <field name="furniture_type"/>
+                                        <field name="quantity"/>
+                                        <field name="length"/>
+                                        <field name="width"/>
+                                        <field name="height"/>
+                                        <field name="unit_price"/>
+                                        <field name="subtotal"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="notes">
+                                <group>
+                                    <field name="notes"/>
+                                </group>
+                            </page>
+                        </notebook>
+                 </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_furniture_inquries,access.furniture.inquries,model_furniture_inquries,base.group_user,1,1,1,1
+access_furniture_inquries_lines,access.furniture.inquries.lines,model_furniture_inquries_lines,base.group_user,1,1,1,1
+access_furniture.manufacturing,access.furniture.manufacturing,model_furniture_manufacturing,base.group_user,1,1,1,1
+access_furniture_delivery,access.furniture.delivery,model_furniture_delivery,base.group_user,1,1,1,1

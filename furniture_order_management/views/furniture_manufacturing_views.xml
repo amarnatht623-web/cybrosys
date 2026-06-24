@@ -1,0 +1,43 @@
+<odoo>
+   <record id="action_furniture_manufacturing" model="ir.actions.act_window">
+        <field name="name">Manufacturing Requests</field>
+        <field name="res_model">furniture.manufacturing</field>
+        <field name="view_mode">list,form</field>
+   </record>
+    <record id="view_furniture_manufacturing_tree" model="ir.ui.view">
+        <field name="name">furniture.manufacturing.tree</field>
+        <field name="model">furniture.manufacturing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference_number"/>
+                <field name="customer_id"/>
+                <field name="required_date"/>
+                <field name="assigned_supervisor"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_furniture_manufacturing_form" model="ir.ui.view">
+        <field name="name">furniture.manufacturing.form</field>
+        <field name="model">furniture.manufacturing</field>
+        <field name="arch" type="xml">
+            <form>
+                 <header>
+                     <field name="status" widget="statusbar" options="{'clickable':'1'}"
+                               statusbar_visible="new,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="reference_number"/>
+                        <field name="customer_id"/>
+                        <field name="required_date"/>
+                        <field name="assigned_supervisor"/>
+                    </group>
+
+                    <group>
+                        <field name="product_details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+</record>
+</odoo>

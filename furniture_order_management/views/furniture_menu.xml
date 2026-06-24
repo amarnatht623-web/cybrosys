@@ -1,0 +1,9 @@
+<odoo>
+    <menuitem id="furniture_menu_root" name="Furniture"/>
+    <menuitem id="furniture_first_level" name="Inquires" action="inquires_model_action" parent="furniture_menu_root"/>
+    <menuitem id="menu_furniture_manufacturing" name="Manufacturing" parent="furniture_menu_root" action="action_furniture_manufacturing"/>
+    <menuitem id="menu_furniture_delivery"
+          name="Deliveries"
+          parent="furniture_menu_root"
+          action="action_furniture_delivery"/>
+</odoo>
