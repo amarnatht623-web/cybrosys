@@ -1,56 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="res_config_settings_view_form" model="ir.ui.view">
-        <field name="name">res.config.settings.view.form.inherit.sale</field>
-        <field name="model">res.config.settings</field>
-        <field name="priority" eval="10"/>
-        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+    <record id="sale_order_form_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <app string="books" data-string="Books" name="library_management">
-                    <block title="books">
-                        <setting id="books"
-                                 title="books"
-                                 string="borrowing days"
-                                 help="borrowing days for books.">
-                            <field name="borrowing_book_days"/>
-                        </setting>
-                        <setting id="books1"
-                                 title="books"
-                                 string="reminder days"
-                                 help="Reminder days before a book is due.">
-                            <field name="reminder_days"/>
-                        </setting>
-                        <setting id="books2"
-                                 title="books"
-                                 string="hourly penalty"
-                                 help="Penalty charged for each hour a book is overdue">
-                            <field name="hourly_penalty"/>
-                        </setting>
-                        <setting
-                                 id="books3"
-                                 title="books"
-                                 string="maximum books"
-                                 help="maximum books allowed for each members">
-                           <field name="max_book"/>
-                        </setting>
-                        <setting
-                                 id="books4"
-                                 title="books"
-                                 string="maximum late returns"
-                                 help="maximum late returns are allowed for each members">
-                           <field name="max_late_returns"/>
-                        </setting>
-                    </block>
-                </app>
+
+            <!-- Approve Button -->
+            <xpath expr="//header" position="inside">
+                <button name="action_approve"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not show_approval or approval_state == 'approved'"/>
             </xpath>
+
+            <!-- Approval Status -->
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="show_approval" invisible="1"/>
+
+                <field name="approval_state"
+                       widget="statusbar"
+                       statusbar_visible="to_approve,approved"
+                       invisible="not show_approval"/>
+            </xpath>
+
         </field>
-    </record>
-    <record id="action_sale_config_settings" model="ir.actions.act_window">
-        <field name="name">Settings</field>
-        <field name="res_model">res.config.settings</field>
-        <field name="view_id" ref="res_config_settings_view_form"/>
-        <field name="view_mode">form</field>
-        <field name="context">{'module' : 'library_management', 'bin_size': False}</field>
     </record>
 </odoo>
