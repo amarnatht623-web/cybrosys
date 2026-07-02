@@ -27,6 +27,7 @@
                 <sheet>
                     <group>
                     <h1>
+                        <field name="book_id"/>
                         <group>
                             <field name="books_name" placeholder="Eg.Book name" colspan="8" style="width: 100%"/>
                         </group>
@@ -40,7 +41,6 @@
                         <notebook>
                             <page string="General information">
                                 <group>
-                                    <field name="book_id"/>
                                     <field name="book_isbn"/>
                                     <field name="sales_price"/>
                                     <field name="cost_price"/>

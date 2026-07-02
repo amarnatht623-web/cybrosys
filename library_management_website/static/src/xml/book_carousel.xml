@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="library_management_website.BookCarousel">
+
+        <div id="bookCarousel"
+             class="carousel slide"
+             data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                <t t-foreach="chunks" t-as="chunk" t-key="chunk_index">
+
+                    <div t-att-class="'carousel-item ' + (chunk.is_active ? 'active' : '')">
+
+                        <div class="row">
+
+                            <t t-foreach="chunk" t-as="book" t-key="book.id">
+
+                                <div class="col-lg-3 col-md-6 mb-4">
+
+                                    <div class="card h-100 shadow-sm">
+
+                                        <img t-att-src="book.image"
+                                             class="card-img-top"
+                                             style="height:250px;object-fit:cover;"/>
+
+                                        <div class="card-body">
+
+                                            <h5 t-esc="book.name"/>
+
+                                            <p>
+                                                <strong>Author:</strong>
+                                                <span t-esc="book.author"/>
+                                            </p>
+
+                                            <p>
+                                                ₹ <span t-esc="book.price"/>
+                                            </p>
+
+                                            <span class="badge bg-success"
+                                                  t-esc="book.status"/>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </t>
+
+                        </div>
+
+                    </div>
+
+                </t>
+
+            </div>
+
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#bookCarousel"
+                    data-bs-slide="prev">
+
+                <span class="carousel-control-prev-icon"/>
+
+            </button>
+
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#bookCarousel"
+                    data-bs-slide="next">
+
+                <span class="carousel-control-next-icon"/>
+
+            </button>
+
+        </div>
+
+    </t>
+
+</templates>

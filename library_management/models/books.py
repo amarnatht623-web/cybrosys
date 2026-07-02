@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-from itertools import product
-
-from reportlab.graphics.barcode import widgets
-
-from odoo import models,fields,api,_
-from odoo.orm.fields_numeric import Integer
+from odoo import models, fields, api, _
 
 
 class Books(models.Model):
@@ -38,9 +33,7 @@ class Books(models.Model):
         '''create sequence number'''
         for vals in vals_list:
             if vals.get('book_id', _("New")) == _("New"):
-                vals['book_id'] = self.env['ir.sequence'].next_by_code(
-                    'books')
-                print('uh',vals['book_id'])
+                vals['book_id'] = self.env['ir.sequence'].next_by_code('books')
             res = self.env['product.product'].create({
                 'name':vals.get('books_name'),
                 'list_price':vals.get('sales_price'),

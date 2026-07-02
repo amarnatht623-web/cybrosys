@@ -5,6 +5,7 @@ from odoo.exceptions import UserError
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
+
     approval_state = fields.Selection([
         ('to_approve', 'To Approve'),
         ('approved', 'Approved'),

@@ -1,0 +1,4 @@
+<odoo>
+    <menuitem id="custom_quick_sales" name="custom sales"/>
+        <menuitem id="sales_first_level" name="custom sales" action="custom_sales_model_action" parent="custom_quick_sales"/>
+</odoo>

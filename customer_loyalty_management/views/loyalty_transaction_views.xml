@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_gm_loyalty_transaction_form" model="ir.ui.view">
+        <field name="name">gm.loyalty.transaction.form</field>
+        <field name="model">gm.loyalty.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Loyalty Transaction">
+                <header>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Transaction Details">
+                            <field name="card_id" readonly="state != 'draft'"/>
+                            <field name="customer_id" readonly="state != 'draft'"/>
+                            <field name="transaction_type" readonly="state != 'draft'"/>
+                            <field name="points" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="References &amp; Context">
+                            <field name="transaction_date" readonly="state != 'draft'"/>
+                            <field name="sale_order_id" readonly="state != 'draft'"/>
+                            <field name="invoice_id" readonly="state != 'draft'"/>
+                            <field name="company_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group string="Remarks">
+                        <field name="remarks" placeholder="Add optional remarks or reason..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_gm_loyalty_transaction_list" model="ir.ui.view">
+        <field name="name">gm.loyalty.transaction.list</field>
+        <field name="model">gm.loyalty.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Loyalty Transactions"
+                  decoration-success="transaction_type == 'earn'"
+                  decoration-danger="transaction_type == 'redeem'"
+                  decoration-warning="transaction_type == 'expire'"
+                  decoration-info="transaction_type == 'adjustment'">
+                <field name="name"/>
+                <field name="card_id"/>
+                <field name="customer_id"/>
+                <field name="transaction_type" widget="badge"/>
+                <field name="points"/>
+                <field name="transaction_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_gm_loyalty_transaction_search" model="ir.ui.view">
+        <field name="name">gm.loyalty.transaction.search</field>
+        <field name="model">gm.loyalty.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Search Transactions">
+                <field name="name" string="Transaction Number"/>
+                <field name="card_id" string="Loyalty Card"/>
+                <field name="customer_id" string="Customer"/>
+                <field name="transaction_type"/>
+                <filter string="Earn" name="filter_earn" domain="[('transaction_type','=','earn')]"/>
+                <filter string="Redeem" name="filter_redeem" domain="[('transaction_type','=','redeem')]"/>
+                <filter string="Expire" name="filter_expire" domain="[('transaction_type','=','expire')]"/>
+                <filter string="Adjustment" name="filter_adj" domain="[('transaction_type','=','adjustment')]"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('state','=','draft')]"/>
+                <filter string="Confirmed" name="filter_confirmed" domain="[('state','=','confirmed')]"/>
+                <group>
+                    <filter string="Loyalty Card" name="group_card" context="{'group_by': 'card_id'}"/>
+                    <filter string="Customer" name="group_customer" context="{'group_by': 'customer_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'transaction_type'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gm_loyalty_transaction" model="ir.actions.act_window">
+        <field name="name">Loyalty Transactions</field>
+        <field name="res_model">gm.loyalty.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record your first Loyalty Transaction!
+            </p>
+        </field>
+    </record>
+</odoo>

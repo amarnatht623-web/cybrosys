@@ -1,25 +1,21 @@
-# -- coding: utf-8 --
 {
-   'name': 'Portal Website',
-   'version': '19.0.1.0.0',
-   'summary': 'A module to create a website for property management.',
-   'author': 'odoo_basics',
-   'website': 'https://www.website.com',
-   'category': 'Website',
-   'depends': [
-       'base','website','library_management',
-   ],
-    'data': [
-        'views/snipppet/snippet_views.xml',
-
+    'name': 'Library Management Website',
+    'version': '19.0.1.0.0',
+    'category': 'Website',
+    'summary': 'Dynamic Library Website Snippet',
+    'depends': [
+        'website',
+        'library_management',
     ],
+    'data': [
+        'views/book_snippet.xml',
+    ],
+
     'assets': {
         'web.assets_frontend': [
-            'library_management_website\static\src\js\website_snippet.js',
-            'library_management_website\static\src/xml\snippet.xml',
+            'library_management_website/static/src/js/book_snippet.js',
         ],
-},
-   'installable': True,
-   'application': False,
-   'auto_install': False,
+    },
+
+    'installable': True,
 }

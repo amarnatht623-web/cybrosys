@@ -1,0 +1,14 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_vsm_order_manager,VSM Service Order Manager,model_vehicle_service_order,vehicle_service_management.group_vsm_manager,1,1,1,1
+access_vsm_order_advisor,VSM Service Order Advisor,model_vehicle_service_order,vehicle_service_management.group_vsm_advisor,1,1,1,0
+access_vsm_order_mechanic,VSM Service Order Mechanic,model_vehicle_service_order,vehicle_service_management.group_vsm_mechanic,1,1,0,0
+access_vsm_service_line_manager,VSM Service Line Manager,model_vehicle_service_line,vehicle_service_management.group_vsm_manager,1,1,1,1
+access_vsm_service_line_advisor,VSM Service Line Advisor,model_vehicle_service_line,vehicle_service_management.group_vsm_advisor,1,1,1,1
+access_vsm_service_line_mechanic,VSM Service Line Mechanic,model_vehicle_service_line,vehicle_service_management.group_vsm_mechanic,1,0,0,0
+access_vsm_spare_part_manager,VSM Spare Part Manager,model_vehicle_spare_part_line,vehicle_service_management.group_vsm_manager,1,1,1,1
+access_vsm_spare_part_advisor,VSM Spare Part Advisor,model_vehicle_spare_part_line,vehicle_service_management.group_vsm_advisor,1,1,1,1
+access_vsm_spare_part_mechanic,VSM Spare Part Mechanic,model_vehicle_spare_part_line,vehicle_service_management.group_vsm_mechanic,1,0,0,0
+access_vsm_payment_manager,VSM Payment Manager,model_vehicle_payment,vehicle_service_management.group_vsm_manager,1,1,1,1
+access_vsm_payment_advisor,VSM Payment Advisor,model_vehicle_payment,vehicle_service_management.group_vsm_advisor,1,1,1,0
+access_vsm_payment_mechanic,VSM Payment Mechanic,model_vehicle_payment,vehicle_service_management.group_vsm_mechanic,1,0,0,0
+access_vsm_report_wizard_user,VSM Report Wizard User,model_vsm_mechanic_report_wizard,base.group_user,1,1,1,1

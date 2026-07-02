@@ -1,6 +1,6 @@
 {
     'name': 'library management',
-    'depends': ['base','sales_team','contacts','account','stock','website'],
+    'depends': ['base', 'sales_team', 'contacts', 'account', 'stock', 'website', 'portal'],
     'version':'1.0',
     'application': True,
     'data': [
@@ -31,8 +31,8 @@
     'assets': {
         'web.assets_backend': [
             'library_management/static/src/js/book_report.js',
-        ]
-}
+        ],
+    },
 
     # 'qweb': [
     #          'view/res_partner.xml',

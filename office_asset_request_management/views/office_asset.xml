@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Window Action (Kanban, List, Form) -->
+        <record id="office_asset_action" model="ir.actions.act_window">
+            <field name="name">Office Assets</field>
+            <field name="res_model">office.asset</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Office Asset request!
+                </p>
+                <p>Track office equipment, laptop allocations, and availability.</p>
+            </field>
+        </record>
+
+        <!-- ─── Kanban View ─── -->
+        <record id="office_asset_kanban_view" model="ir.ui.view">
+            <field name="name">office.asset.kanban</field>
+            <field name="model">office.asset</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false">
+                    <field name="name"/>
+                    <field name="asset_code"/>
+                    <field name="category"/>
+                    <field name="quantity_available"/>
+                    <field name="cost"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_kanban_card_content">
+                                <div class="o_kanban_card_header d-flex align-items-start">
+                                    <div class="o_kanban_card_header_title flex-fill">
+                                        <div class="o_primary fw-bold">
+                                            <field name="name"/>
+                                        </div>
+                                        <div class="o_secondary text-muted small">
+                                            Code: <field name="asset_code"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="container o_kanban_card_body px-0 mt-2">
+                                    <div class="row g-0">
+                                        <div class="col-6">
+                                            <field name="category" widget="badge"/>
+                                        </div>
+                                        <div class="col-6 text-end text-muted small">
+                                            Qty: <field name="quantity_available"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_card_footer d-flex justify-content-between mt-2 align-items-center">
+                                    <div class="fw-bold text-primary">
+                                        ₹<field name="cost"/>
+                                    </div>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'available'"
+                                           decoration-danger="state == 'out of stock'"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ─── List/Tree View ─── -->
+        <record id="office_asset_list_view" model="ir.ui.view">
+            <field name="name">office.asset.list</field>
+            <field name="model">office.asset</field>
+            <field name="arch" type="xml">
+                 <list string="Office Assets"
+                       decoration-success="state == 'available'"
+                       decoration-danger="state == 'out of stock'">
+                     <field name="asset_code"/>
+                     <field name="name"/>
+                     <field name="category" widget="badge"/>
+                     <field name="quantity_available" sum="Total Available"/>
+                     <field name="purchase_date"/>
+                     <field name="cost" sum="Total Cost"/>
+                     <field name="state" widget="badge"
+                            decoration-success="state == 'available'"
+                            decoration-danger="state == 'out of stock'"/>
+                 </list>
+            </field>
+        </record>
+
+        <!-- ─── Asset Requests Action (for smart button) ─── -->
+        <record id="office_asset_requests_action" model="ir.actions.act_window">
+            <field name="name">Asset Requests</field>
+            <field name="res_model">office.asset.request</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ─── Form View ─── -->
+        <record id="office_asset_form_view" model="ir.ui.view">
+            <field name="name">office.asset.form</field>
+            <field name="model">office.asset</field>
+            <field name="arch" type="xml">
+                <form string="Office Asset">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_requests"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-list-alt"
+                                    groups="base.group_user">
+                                <field name="request_count" widget="statinfo" string="Requests"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" placeholder="e.g. Dell Latitude 5420"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Basic Information">
+                                <field name="asset_code" placeholder="e.g. AST-001"/>
+                                <field name="category"/>
+                                <field name="quantity_available"/>
+                                <field name="state"/>
+                            </group>
+                            <group string="Acquisition &amp; Financials">
+                                <field name="purchase_date"/>
+                                <field name="cost" placeholder="₹0.00"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ─── Search View ─── -->
+        <record id="office_asset_search_view" model="ir.ui.view">
+            <field name="name">office.asset.search</field>
+            <field name="model">office.asset</field>
+            <field name="arch" type="xml">
+                <search string="Search Office Assets">
+                    <field name="name" string="Asset Name"/>
+                    <field name="asset_code" string="Asset Code"/>
+                    <field name="category" string="Category"/>
+                    <filter string="Available" name="filter_available" domain="[('state','=','available')]"/>
+                    <filter string="Out Of Stock" name="filter_out_of_stock" domain="[('state','=','out of stock')]"/>
+                    <group>
+                        <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                        <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

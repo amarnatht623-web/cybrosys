@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ═══════════════════════════════════════
+             Mechanic: Can only write 'state' field
+             to 'completed' via button. All other
+             fields are read-only at model level.
+             ═══════════════════════════════════════ -->
+
+        <!-- Mechanic sees all service orders but cannot delete -->
+        <record id="rule_vsm_mechanic_order_read" model="ir.rule">
+            <field name="name">VSM Mechanic: Read all service orders</field>
+            <field name="model_id" ref="vehicle_service_management.model_vehicle_service_order"/>
+            <field name="groups" eval="[(4, ref('vehicle_service_management.group_vsm_mechanic'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Advisor: Can create/write but not delete/deliver -->
+        <record id="rule_vsm_advisor_order" model="ir.rule">
+            <field name="name">VSM Advisor: Create/Edit service orders</field>
+            <field name="model_id" ref="vehicle_service_management.model_vehicle_service_order"/>
+            <field name="groups" eval="[(4, ref('vehicle_service_management.group_vsm_advisor'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Manager: Full access -->
+        <record id="rule_vsm_manager_order" model="ir.rule">
+            <field name="name">VSM Manager: Full access to service orders</field>
+            <field name="model_id" ref="vehicle_service_management.model_vehicle_service_order"/>
+            <field name="groups" eval="[(4, ref('vehicle_service_management.group_vsm_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

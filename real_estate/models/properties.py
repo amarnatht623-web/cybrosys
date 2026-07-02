@@ -32,7 +32,7 @@ class RealEstate(models.Model):
     property_type_id = fields.Many2one('property.type')
     partner_id = fields.Many2one("res.partner", string="Buyer")
     user_id = fields.Many2one("res.users", string="Salesperson",default=lambda self: self.env.user)
-    property_tags_id = fields.Many2many('property.tags')
+    property_tags_id = fields.Many2many('property.tags','property_tags_rel',)
     offers_id = fields.One2many('property.offers','property_id')
 
 

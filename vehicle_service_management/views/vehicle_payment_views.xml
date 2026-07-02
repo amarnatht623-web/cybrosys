@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════
+         VEHICLE PAYMENT — Form and List Views
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ─── Form View ─── -->
+    <record id="view_vehicle_payment_form" model="ir.ui.view">
+        <field name="name">vehicle.payment.form</field>
+        <field name="model">vehicle.payment</field>
+        <field name="arch" type="xml">
+            <form string="Service Payment">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="reference" placeholder="Transaction Reference / ID"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Payment Details">
+                            <field name="service_order_id"/>
+                            <field name="payment_date"/>
+                            <field name="payment_method"/>
+                        </group>
+                        <group string="Amount">
+                            <field name="amount"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── List View ─── -->
+    <record id="view_vehicle_payment_list" model="ir.ui.view">
+        <field name="name">vehicle.payment.list</field>
+        <field name="model">vehicle.payment</field>
+        <field name="arch" type="xml">
+            <list string="Service Payments">
+                <field name="service_order_id"/>
+                <field name="payment_date"/>
+                <field name="amount"/>
+                <field name="payment_method" widget="badge"
+                       decoration-success="payment_method == 'cash'"
+                       decoration-info="payment_method == 'upi'"
+                       decoration-primary="payment_method == 'card'"/>
+                <field name="reference"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Action ─── -->
+    <record id="action_vehicle_payment" model="ir.actions.act_window">
+        <field name="name">Service Payments</field>
+        <field name="res_model">vehicle.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payments recorded yet.</p>
+            <p>Record payments from the Service Order form.</p>
+        </field>
+    </record>
+</odoo>

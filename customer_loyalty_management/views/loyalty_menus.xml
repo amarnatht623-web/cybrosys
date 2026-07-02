@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top Level -->
+    <menuitem id="menu_loyalty_root"
+              name="Loyalty"
+              sequence="55"
+              groups="customer_loyalty_management.group_loyalty_user,customer_loyalty_management.group_loyalty_manager"/>
+
+    <!-- Cards -->
+    <menuitem id="menu_loyalty_cards"
+              name="Loyalty Cards"
+              parent="menu_loyalty_root"
+              action="action_gm_loyalty_card"
+              sequence="10"/>
+
+    <!-- Transactions -->
+    <menuitem id="menu_loyalty_transactions"
+              name="Loyalty Transactions"
+              parent="menu_loyalty_root"
+              action="action_gm_loyalty_transaction"
+              sequence="20"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_loyalty_config"
+              name="Configuration"
+              parent="menu_loyalty_root"
+              sequence="99"
+              groups="customer_loyalty_management.group_loyalty_manager"/>
+
+    <menuitem id="menu_loyalty_programs"
+              name="Loyalty Programs"
+              parent="menu_loyalty_config"
+              action="action_gm_loyalty_program"
+              sequence="10"/>
+</odoo>

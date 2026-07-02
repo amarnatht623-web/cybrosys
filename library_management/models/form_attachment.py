@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import fields,  models
+from odoo import fields,models
 class FormAttachment(models.Model):
    _name = 'form.attachment'
    _description = 'Form Attachment'

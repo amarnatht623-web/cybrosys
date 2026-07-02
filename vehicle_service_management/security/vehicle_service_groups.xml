@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Module Category -->
+        <record id="module_category_vehicle_service" model="ir.module.category">
+            <field name="name">Vehicle Service Management</field>
+            <field name="description">Access rights for Vehicle Service Management</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- Privilege (Odoo 19: groups are organised under a privilege, not category_id) -->
+        <record id="res_groups_privilege_vsm" model="res.groups.privilege">
+            <field name="name">Vehicle Service Management</field>
+            <field name="category_id" ref="module_category_vehicle_service"/>
+        </record>
+
+        <!-- Service Advisor Group -->
+        <record id="group_vsm_advisor" model="res.groups">
+            <field name="name">Service Advisor</field>
+            <field name="privilege_id" ref="res_groups_privilege_vsm"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Mechanic Group -->
+        <record id="group_vsm_mechanic" model="res.groups">
+            <field name="name">Mechanic</field>
+            <field name="privilege_id" ref="res_groups_privilege_vsm"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Manager Group (highest privilege — implies both Advisor and Mechanic) -->
+        <record id="group_vsm_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="privilege_id" ref="res_groups_privilege_vsm"/>
+            <field name="implied_ids" eval="[(4, ref('group_vsm_advisor')), (4, ref('group_vsm_mechanic'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

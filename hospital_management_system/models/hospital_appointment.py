@@ -1,3 +1,5 @@
+from random import random
+
 from odoo import fields, models, api,_
 from datetime import timedelta, date,datetime
 
@@ -15,14 +17,19 @@ class HospitalAppointment(models.Model):
     consultation_fee = fields.Float()
     doctor_id = fields.Many2one('hr.employee','doctor name')
     dept_doctor_ids = fields.Many2many('hr.employee',string="doctor name")
+    color= fields.Integer(default=lambda self: random.randint(1,11))
     department_id = fields.Many2one('hospital.department',string="department")
     symptoms = fields.Text()
     diagnosis = fields.Text()
     prescription_ids = fields.One2many('hospital.prescription.line',string="prescription",inverse_name='appointment_id')
     medicine_total = fields.Float(compute="compute_medicine_total",store=True)
     total_bill = fields.Float(compute="compute_total_bill",store=True)
-
+    department_ids = fields.Many2many(
+        'hospital.department',
+        string='Departments'
+    )
     state = fields.Selection([('Draft','Draft'),('Scheduled','Scheduled'),('Consultation','Consultation'),('Completed','Completed'),('Cancelled','Cancelled')],copy=False,required=True,default='Draft')
+    invoice_id = fields.Many2one('account.move', string="Invoice", readonly=True, copy=False)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -120,3 +127,75 @@ class HospitalAppointment(models.Model):
     def compute_total_bill(self):
         for rec in self:
             rec.total_bill = rec.consultation_fee + rec.medicine_total
+
+    def action_create_invoice(self):
+        for rec in self:
+            if rec.invoice_id:
+                raise ValidationError(_("An invoice already exists for this appointment."))
+            if not rec.patient_id:
+                raise ValidationError(_("A patient must be set to create an invoice."))
+            
+            # Check if patient has a partner; if not, create one
+            partner = rec.patient_id.partner_id
+            if not partner:
+                partner = self.env['res.partner'].create({
+                    'name': rec.patient_id.name,
+                    'mobile': rec.patient_id.mobile or '',
+                })
+                rec.patient_id.partner_id = partner.id
+            
+            invoice_lines = []
+            
+            # Add consultation fee line if greater than zero
+            if rec.consultation_fee > 0:
+                product_consultation = self.env.ref('hospital_management_system.product_consultation')
+                invoice_lines.append(fields.Command.create({
+                    'product_id': product_consultation.id,
+                    'name': _("Consultation Fee for Appointment %s") % rec.ref_no,
+                    'quantity': 1.0,
+                    'price_unit': rec.consultation_fee,
+                }))
+            
+            # Add prescription lines if any
+            for line in rec.prescription_ids:
+                invoice_lines.append(fields.Command.create({
+                    'product_id': line.product_id.id,
+                    'name': line.product_id.display_name or line.product_id.name or _("Medicine"),
+                    'quantity': line.quantity,
+                    'price_unit': line.unit_price,
+                }))
+            
+            if not invoice_lines:
+                raise ValidationError(_("Cannot create an invoice with no lines (consultation fee is 0 and no medicines are prescribed)."))
+            
+            # Create the invoice
+            invoice = self.env['account.move'].create({
+                'move_type': 'out_invoice',
+                'partner_id': partner.id,
+                'invoice_date': fields.Date.context_today(rec),
+                'invoice_line_ids': invoice_lines,
+            })
+            
+            rec.invoice_id = invoice.id
+            
+            return {
+                'name': _('Invoice'),
+                'type': 'ir.actions.act_window',
+                'res_model': 'account.move',
+                'view_mode': 'form',
+                'res_id': invoice.id,
+                'target': 'current',
+            }
+
+    def action_view_invoice(self):
+        self.ensure_one()
+        if not self.invoice_id:
+            return
+        return {
+            'name': _('Invoice'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'view_mode': 'form',
+            'res_id': self.invoice_id.id,
+            'target': 'current',
+        }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence for Card Number -->
+        <record id="seq_gm_loyalty_card" model="ir.sequence">
+            <field name="name">Loyalty Card Number</field>
+            <field name="code">gm.loyalty.card</field>
+            <field name="prefix">LC/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence for Transaction Number -->
+        <record id="seq_gm_loyalty_transaction" model="ir.sequence">
+            <field name="name">Loyalty Transaction Number</field>
+            <field name="code">gm.loyalty.transaction</field>
+            <field name="prefix">LT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

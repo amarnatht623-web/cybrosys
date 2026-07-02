@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="office_asset_root" name="Office"/>
+          <menuitem id="office_asset_first_level" name="asset" action="office_asset_action" parent="office_asset_root"/>
+          <menuitem id="office_asset_request_first_level" name="Asset request" action="office_asset_request_action" parent="office_asset_root"/>
+
+</odoo>

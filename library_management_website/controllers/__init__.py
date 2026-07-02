@@ -1,1 +1,1 @@
-from . import library_snippet
+from . import main

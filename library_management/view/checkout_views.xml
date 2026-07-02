@@ -24,7 +24,7 @@
                 <header>
                     <button name="book_confirm" string="confirm" class="btn-primary" type="object" invisible="status != 'Draft'"/>
                     <button name="book_return" string="Return"  type="object" invisible="status not in ('Checked out')"/>
-                    <button name="book_cancel" string="Cancel" type="object"/>
+                    <button name="book_cancel" string="Cancel" type="object" invisible="status in ('Returned', 'Cancel')"/>
                     <button name="create_invoice" string="Create invoice" class="btn-primary" type="object" invisible="status not in ('Returned')"/>
 
                     <field name="status" widget="statusbar" options="{'clickable':'1'}"

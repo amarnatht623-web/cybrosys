@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mechanic_work_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- Header -->
+                    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+                                padding: 20px 30px; margin: -20px -20px 20px -20px; border-radius: 4px;">
+                        <h1 style="color: #e94560; margin: 0; font-size: 20px;">
+                            🔩 Mechanic-wise Work Report
+                        </h1>
+                        <p style="color: #a8b2d8; margin: 4px 0 0 0; font-size: 12px;">
+                            Period:
+                            <t t-esc="data.get('date_from', '')"/> to
+                            <t t-esc="data.get('date_to', '')"/>
+                            | Mechanic: <t t-esc="data.get('mechanic_name', 'All')"/>
+                        </p>
+                    </div>
+
+                    <!-- Group by mechanic -->
+                    <t t-set="mechanics" t-value="docs.mapped('mechanic_id')"/>
+                    <t t-foreach="mechanics" t-as="mechanic">
+                        <t t-set="mechanic_orders" t-value="docs.filtered(lambda o: o.mechanic_id.id == mechanic.id)"/>
+
+                        <div style="margin-bottom: 25px;">
+                            <!-- Mechanic Header -->
+                            <div style="background: #e8f0fe; border-left: 4px solid #0f3460;
+                                        padding: 10px 15px; margin-bottom: 10px; border-radius: 0 4px 4px 0;">
+                                <h3 style="margin: 0; color: #0f3460;">
+                                    🔧 <t t-esc="mechanic.name"/>
+                                </h3>
+                                <span style="font-size: 12px; color: #555;">
+                                    <t t-esc="len(mechanic_orders)"/> orders |
+                                    Revenue: ₹<t t-esc="'%.2f' % sum(mechanic_orders.mapped('total_amount'))"/>
+                                </span>
+                            </div>
+
+                            <table width="100%" style="border-collapse: collapse; font-size: 11px; margin-bottom: 10px;">
+                                <thead>
+                                    <tr style="background: #0f3460; color: #ffffff;">
+                                        <th style="padding: 7px 8px; text-align: left;">Order Ref</th>
+                                        <th style="padding: 7px 8px; text-align: left;">Customer</th>
+                                        <th style="padding: 7px 8px; text-align: left;">Vehicle No.</th>
+                                        <th style="padding: 7px 8px; text-align: left;">Brand/Model</th>
+                                        <th style="padding: 7px 8px; text-align: left;">Service Type</th>
+                                        <th style="padding: 7px 8px; text-align: left;">Service Date</th>
+                                        <th style="padding: 7px 8px; text-align: left;">Status</th>
+                                        <th style="padding: 7px 8px; text-align: right;">Amount (₹)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="mechanic_orders" t-as="o">
+                                        <tr t-att-style="'background: #fafafa;' if o_odd else ''">
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0f3460;">
+                                                <t t-esc="o.name"/>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0;">
+                                                <t t-esc="o.customer_id.name"/>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0; color: #e94560; font-weight: bold;">
+                                                <t t-esc="o.vehicle_number"/>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0;">
+                                                <t t-esc="o.vehicle_brand"/> <t t-esc="o.vehicle_model"/>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0;">
+                                                <t t-esc="o.service_type"/>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0;">
+                                                <t t-esc="o.service_date"/>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0;">
+                                                <span t-att-style="'color: ' + ('#0a5c36' if o.state in ['completed','delivered'] else '#856404') + '; font-weight: bold;'">
+                                                    <t t-esc="o.state.upper()"/>
+                                                </span>
+                                            </td>
+                                            <td style="padding: 6px 8px; border-bottom: 1px solid #f0f0f0; text-align: right;">
+                                                ₹<t t-esc="'%.2f' % o.total_amount"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background: #e8f0fe;">
+                                        <td colspan="7" style="padding: 8px; font-weight: bold; text-align: right; color: #0f3460;">
+                                            <t t-esc="mechanic.name"/> — Total
+                                        </td>
+                                        <td style="padding: 8px; font-weight: bold; text-align: right; color: #0f3460;">
+                                            ₹<t t-esc="'%.2f' % sum(mechanic_orders.mapped('total_amount'))"/>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </t>
+
+                    <!-- Grand Total -->
+                    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+                                color: #ffffff; padding: 12px 20px; border-radius: 4px; text-align: right;">
+                        <span style="color: #a8b2d8;">Grand Total Revenue: </span>
+                        <strong style="color: #e94560; font-size: 16px; margin-left: 15px;">
+                            ₹<t t-esc="'%.2f' % sum(docs.mapped('total_amount'))"/>
+                        </strong>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─── Vehicle Service Report (Single Order PDF) ─── -->
+    <record id="action_report_vehicle_service_order" model="ir.actions.report">
+        <field name="name">Vehicle Service Report</field>
+        <field name="model">vehicle.service.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">vehicle_service_management.report_vehicle_service_order_template</field>
+        <field name="report_file">vehicle_service_management.report_vehicle_service_order_template</field>
+        <field name="binding_model_id" ref="vehicle_service_management.model_vehicle_service_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- ─── Mechanic Work Report ─── -->
+    <record id="action_report_mechanic_work" model="ir.actions.report">
+        <field name="name">Mechanic Work Report</field>
+        <field name="model">vehicle.service.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">vehicle_service_management.report_mechanic_work_template</field>
+        <field name="report_file">vehicle_service_management.report_mechanic_work_template</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- ─── Daily Summary Report ─── -->
+    <record id="action_report_daily_summary_pdf" model="ir.actions.report">
+        <field name="name">Daily Service Summary</field>
+        <field name="model">vehicle.service.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">vehicle_service_management.report_daily_summary_template</field>
+        <field name="report_file">vehicle_service_management.report_daily_summary_template</field>
+        <field name="binding_model_id" ref="vehicle_service_management.model_vehicle_service_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+</odoo>

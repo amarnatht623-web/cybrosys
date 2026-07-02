@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════
+         VEHICLE SERVICE MANAGEMENT — Menu Structure
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Daily Summary Action (defined here so menu can reference it) -->
+    <record id="action_report_daily_summary" model="ir.actions.act_window">
+        <field name="name">Daily Service Summary</field>
+        <field name="res_model">vehicle.service.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('service_date','=', context_today().strftime('%Y-%m-%d'))]</field>
+        <field name="context">{'search_default_group_state': 1}</field>
+    </record>
+
+    <!-- Top Level Menu -->
+    <menuitem id="menu_vsm_root"
+              name="Vehicle Service"
+              sequence="50"
+              groups="vehicle_service_management.group_vsm_advisor,vehicle_service_management.group_vsm_mechanic,vehicle_service_management.group_vsm_manager"/>
+
+    <!-- ─── Service Orders ─── -->
+    <menuitem id="menu_vsm_service"
+              name="Service"
+              parent="menu_vsm_root"
+              sequence="10"/>
+
+    <menuitem id="menu_vsm_service_orders"
+              name="Service Orders"
+              parent="menu_vsm_service"
+              action="action_vehicle_service_order"
+              sequence="10"/>
+
+    <menuitem id="menu_vsm_payments"
+              name="Payments"
+              parent="menu_vsm_service"
+              action="action_vehicle_payment"
+              sequence="20"
+              groups="vehicle_service_management.group_vsm_advisor,vehicle_service_management.group_vsm_manager"/>
+
+    <!-- ─── Reports ─── -->
+    <menuitem id="menu_vsm_reports"
+              name="Reports"
+              parent="menu_vsm_root"
+              sequence="20"
+              groups="vehicle_service_management.group_vsm_advisor,vehicle_service_management.group_vsm_manager"/>
+
+    <menuitem id="menu_vsm_report_daily"
+              name="Daily Service Summary"
+              parent="menu_vsm_reports"
+              action="action_report_daily_summary"
+              sequence="10"/>
+
+    <menuitem id="menu_vsm_report_mechanic"
+              name="Mechanic-wise Report"
+              parent="menu_vsm_reports"
+              action="action_vsm_mechanic_report_wizard"
+              sequence="20"/>
+
+    <!-- ─── Configuration ─── -->
+    <menuitem id="menu_vsm_config"
+              name="Configuration"
+              parent="menu_vsm_root"
+              sequence="99"
+              groups="vehicle_service_management.group_vsm_manager"/>
+</odoo>

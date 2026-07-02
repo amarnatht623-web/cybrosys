@@ -42,11 +42,11 @@ class BookLine(models.Model):
     #     for record in self:
     #         record.return_book_date = record.book_line_id.return_date
 
-    @api.depends('books_id.books_name','books_id.book_status')
+    @api.depends('books_id.books_name', 'books_id.book_status')
     def _compute_book_name(self):
-        for record in self:
-            if record.books_id.book_status == "Available":
-                record.books_id = record.books_id.books_name
+        # This method is a no-op placeholder; book name display is handled by the Many2one itself.
+        # FIX: Removed the erroneous assignment of Char value to Many2one field which would crash.
+        pass
 
     @api.depends('books_id.cost_price')
     def _compute_cost_price(self):
@@ -63,7 +63,8 @@ class BookLine(models.Model):
     #     for record in self:
     #         record.books_author = record.books_id.book_authors_id.name
     #
-    @api.depends('books_status')
+    # FIX: Changed depends from 'books_status' (self-referential cycle) to 'books_id.book_status'
+    @api.depends('books_id.book_status')
     def _compute_book_status(self):
         for record in self:
             record.books_status = record.books_id.book_status

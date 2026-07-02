@@ -8,22 +8,29 @@
                         <div class="card-body p-5">
                             <h3 class="text-center mb-4">Donation Form</h3>
                             <form action="/website/donation/create" method="post">
+                                <!-- FIX: Display validation error messages from the controller -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+                                </t>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Book name</label>
-                                    <input type="text" name="books_name" class="form-control rounded-2"  required="True"/>
+                                    <input type="text" name="books_name" class="form-control rounded-2" required="True"/>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Book Description</label>
                                     <input type="text" name="book_description" class="form-control rounded-2"  required="True"/>
                                 </div>
                                <div class="mb-3">
-                                    <label class="form-label fw-semibold">Book author</label>
-                                    <select name="author_name" class="form-control rounded-2">
-                                        <t t-foreach="author_name" t-as="author">
-                                            <option t-esc="author.name" t-att-value="author.id"  required="True"/>
-                                        </t>
-                                    </select>
-                                </div>
+                                     <label class="form-label fw-semibold">Book author</label>
+                                     <select name="author_name" class="form-control rounded-2">
+                                         <t t-foreach="author_name" t-as="author">
+                                             <!-- FIX: Use t-out for text content and t-att-value for attribute; was using t-esc as attr which is wrong -->
+                                             <option t-att-value="author.id"><t t-esc="author.name"/></option>
+                                         </t>
+                                     </select>
+                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">Book status</label>
                                     <select name="book_status" class="form-control rounded-2">

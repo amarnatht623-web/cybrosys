@@ -7,11 +7,9 @@
             <t t-call="portal.portal_docs_entry">
                 <t t-set="title">My Donations</t>
                 <t t-set="url" t-value="'/my/donations'"/>
-                <t t-set="text">
-                    Follow all donated books
-                </t>
-                <t t-set="placeholder_count"
-                   t-value="'donation_count'"/>
+                <t t-set="text">Follow all donated books</t>
+                <!-- FIX: placeholder_count must match the key returned by _prepare_home_portal_values -->
+                <t t-set="placeholder_count" t-value="'donation_count'"/>
             </t>
         </xpath>
     </template>

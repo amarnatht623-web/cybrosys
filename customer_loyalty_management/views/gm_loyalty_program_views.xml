@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_gm_loyalty_program_form" model="ir.ui.view">
+        <field name="name">gm.loyalty.program.form</field>
+        <field name="model">gm.loyalty.program</field>
+        <field name="arch" type="xml">
+            <form string="Loyalty Program">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Program Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Program Details">
+                            <field name="code"/>
+                            <field name="active"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Rules">
+                            <field name="point_per_rupee"/>
+                            <field name="minimum_purchase"/>
+                            <field name="expiry_days"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_gm_loyalty_program_list" model="ir.ui.view">
+        <field name="name">gm.loyalty.program.list</field>
+        <field name="model">gm.loyalty.program</field>
+        <field name="arch" type="xml">
+            <list string="Loyalty Programs">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="point_per_rupee"/>
+                <field name="minimum_purchase"/>
+                <field name="expiry_days"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gm_loyalty_program" model="ir.actions.act_window">
+        <field name="name">Loyalty Programs</field>
+        <field name="res_model">gm.loyalty.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define your first Loyalty Program!
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        =====================================================
+        1. Register the snippet in the Website Editor Panel
+           Odoo 19 syntax: add a <snippets> block that inherits
+           website.snippets and uses group="content" on the
+           <t t-snippet> tag. Do NOT use xpath into a div.
+        =====================================================
+    -->
+    <template id="library_books_snippet_register"
+              inherit_id="website.snippets"
+              name="Library Books Snippet">
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="library_management.s_library_books"
+               string="Library Books"
+               group="content"
+               t-thumbnail="/library_management/static/src/img/snippet_library_books.svg">
+                <keywords>library, books, catalog, reading, collection, borrow</keywords>
+            </t>
+        </xpath>
+    </template>
+
+
+    <!--
+        =====================================================
+        2. The Snippet Template
+           (dragged onto a page by the user)
+        =====================================================
+    -->
+    <template id="s_library_books" name="Library Books Showcase">
+        <section class="s_library_books py-5 o_colored_level"
+                 data-snippet="s_library_books"
+                 data-name="Library Books">
+            <div class="container">
+
+                <!-- Header -->
+                <div class="s_library_hero row mb-5">
+                    <div class="col text-center">
+                        <h2 class="fw-bold mb-2">Our Book Collection</h2>
+                        <p class="text-muted lead mb-0">
+                            Discover, borrow, and explore from our extensive library
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="s_library_stats d-flex justify-content-around flex-wrap gap-3">
+                            <div class="s_library_stat_item">
+                                <div class="s_library_stat_number">500+</div>
+                                <div class="s_library_stat_label">Books Available</div>
+                            </div>
+                            <div class="s_library_stat_item">
+                                <div class="s_library_stat_number">50+</div>
+                                <div class="s_library_stat_label">Authors</div>
+                            </div>
+                            <div class="s_library_stat_item">
+                                <div class="s_library_stat_number">20+</div>
+                                <div class="s_library_stat_label">Genres</div>
+                            </div>
+                            <div class="s_library_stat_item">
+                                <div class="s_library_stat_number">Free</div>
+                                <div class="s_library_stat_label">Membership</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Cards Row — shows live available books -->
+                <div class="row g-4 mb-5">
+                    <t t-set="snippet_books" t-value="request.env['books'].sudo().search([('book_status', '=', 'Available')], limit=8)"/>
+                    <t t-if="snippet_books">
+                        <t t-foreach="snippet_books" t-as="book">
+                            <div class="col-xl-3 col-lg-4 col-md-6">
+                                <div class="card s_library_book_card h-100 border-0 shadow-sm">
+                                    <div class="s_library_book_cover">
+                                        <t t-if="book.image">
+                                            <img t-att-src="'/web/image/books/%s/image' % book.id"
+                                                 t-att-alt="book.books_name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="s_library_book_placeholder">
+                                                <i class="fa fa-book"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title"
+                                            t-att-title="book.books_name">
+                                            <t t-esc="book.books_name"/>
+                                        </h5>
+                                        <p class="s_library_author mb-2">
+                                            <t t-if="book.book_authors_id">
+                                                <i class="fa fa-user-o me-1"/>
+                                                <t t-esc="book.book_authors_id.name"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="text-muted fst-italic">Unknown Author</span>
+                                            </t>
+                                        </p>
+                                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                                            <t t-if="book.book_status == 'Available'">
+                                                <span class="badge badge-available">
+                                                    <i class="fa fa-check-circle me-1"/>Available
+                                                </span>
+                                            </t>
+                                            <t t-elif="book.book_status == 'Unavailable'">
+                                                <span class="badge badge-unavailable">
+                                                    <i class="fa fa-times-circle me-1"/>Checked Out
+                                                </span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="badge badge-coming">Coming Soon</span>
+                                            </t>
+                                            <t t-if="book.book_genre_ids">
+                                                <small class="text-muted">
+                                                    <t t-esc="book.book_genre_ids[0].name"/>
+                                                </small>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <!-- Placeholder cards shown in the website editor when no books exist -->
+                        <t t-foreach="range(4)" t-as="i">
+                            <div class="col-xl-3 col-lg-4 col-md-6">
+                                <div class="card s_library_book_card h-100 border-0 shadow-sm">
+                                    <div class="s_library_book_cover">
+                                        <div class="s_library_book_placeholder">
+                                            <i class="fa fa-book"/>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title">Book Title</h5>
+                                        <p class="s_library_author">Author Name</p>
+                                        <span class="badge badge-available">Available</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="text-center">
+                    <a href="/library/books"
+                       class="btn s_library_cta_btn btn-lg">
+                        <i class="fa fa-book me-2"/>Browse Full Catalog
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </template>
+
+    <!--
+        =====================================================
+        3. Full Book Catalog Page Template
+           (rendered at /library/books)
+        =====================================================
+    -->
+    <template id="library_books_catalog_page" name="Library Book Catalog">
+        <t t-call="website.layout">
+
+            <!-- Hero header -->
+            <div class="s_library_catalog_header">
+                <div class="container text-center">
+                    <h1 class="mb-3">
+                        <i class="fa fa-book-open me-2"/>Library Catalog
+                    </h1>
+                    <p class="lead mb-4 opacity-75">
+                        Browse our complete collection of books
+                    </p>
+                    <!-- Search form -->
+                    <form action="/library/books" method="GET">
+                        <div class="s_library_search_bar input-group mx-auto">
+                            <input type="text"
+                                   name="search"
+                                   class="form-control"
+                                   t-att-value="search or ''"
+                                   placeholder="Search by title or author..."/>
+                            <button type="submit" class="btn btn-search">
+                                <i class="fa fa-search"/>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="container py-5">
+
+                <!-- Filter buttons -->
+                <div class="s_library_filter_bar d-flex flex-wrap gap-2 mb-4 align-items-center">
+                    <span class="fw-semibold me-2 text-muted">Filter:</span>
+                    <a t-att-href="'/library/books' + ('?search=' + search if search else '')"
+                       t-att-class="'btn btn-filter' + (' active' if not status_filter else '')">
+                        All Books
+                    </a>
+                    <a t-att-href="'/library/books?status=Available' + ('&amp;search=' + search if search else '')"
+                       t-att-class="'btn btn-filter' + (' active' if status_filter == 'Available' else '')">
+                        <i class="fa fa-check-circle me-1 text-success"/>Available
+                    </a>
+                    <a t-att-href="'/library/books?status=Unavailable' + ('&amp;search=' + search if search else '')"
+                       t-att-class="'btn btn-filter' + (' active' if status_filter == 'Unavailable' else '')">
+                        <i class="fa fa-times-circle me-1 text-danger"/>Checked Out
+                    </a>
+                    <a t-att-href="'/library/books?status=Comming soon' + ('&amp;search=' + search if search else '')"
+                       t-att-class="'btn btn-filter' + (' active' if status_filter == 'Comming soon' else '')">
+                        <i class="fa fa-clock-o me-1 text-warning"/>Coming Soon
+                    </a>
+                    <span class="ms-auto text-muted small">
+                        <t t-esc="total_count"/> book(s) found
+                    </span>
+                </div>
+
+                <!-- Book grid -->
+                <div class="row g-4">
+                    <t t-if="books">
+                        <t t-foreach="books" t-as="book">
+                            <div class="col-xl-3 col-lg-4 col-md-6">
+                                <div class="card s_library_book_card h-100 border-0 shadow-sm">
+                                    <div class="s_library_book_cover">
+                                        <t t-if="book.image">
+                                            <img t-att-src="'/web/image/books/%s/image' % book.id"
+                                                 t-att-alt="book.books_name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="s_library_book_placeholder">
+                                                <i class="fa fa-book"/>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title"
+                                            t-att-title="book.books_name">
+                                            <t t-esc="book.books_name"/>
+                                        </h5>
+                                        <p class="s_library_author">
+                                            <t t-if="book.book_authors_id">
+                                                <i class="fa fa-user-o me-1"/>
+                                                <t t-esc="book.book_authors_id.name"/>
+                                            </t>
+                                        </p>
+                                        <p class="text-muted small">
+                                            <t t-if="book.book_publishers_id">
+                                                <i class="fa fa-building-o me-1"/>
+                                                <t t-esc="book.book_publishers_id.name"/>
+                                            </t>
+                                        </p>
+                                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                                            <t t-if="book.book_status == 'Available'">
+                                                <span class="badge badge-available">
+                                                    <i class="fa fa-check-circle me-1"/>Available
+                                                </span>
+                                            </t>
+                                            <t t-elif="book.book_status == 'Unavailable'">
+                                                <span class="badge badge-unavailable">
+                                                    <i class="fa fa-times-circle me-1"/>Checked Out
+                                                </span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="badge badge-coming">Coming Soon</span>
+                                            </t>
+                                            <t t-if="book.book_genre_ids">
+                                                <small class="text-muted fst-italic">
+                                                    <t t-esc="', '.join(book.book_genre_ids.mapped('name'))"/>
+                                                </small>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <div class="col-12 text-center py-5">
+                            <i class="fa fa-search fa-3x text-muted mb-3 d-block"/>
+                            <h4 class="text-muted">No books found</h4>
+                            <p class="text-muted">
+                                Try adjusting your search or filter criteria.
+                            </p>
+                            <a href="/library/books" class="btn btn-outline-primary mt-2">
+                                Clear Filters
+                            </a>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Pagination -->
+                <t t-if="pager">
+                    <div class="d-flex justify-content-center mt-5">
+                        <t t-call="website.pager"/>
+                    </div>
+                </t>
+
+            </div>
+        </t>
+    </template>
+
+    <!--
+        =====================================================
+        4. Website Menu Item — Book Catalog
+        =====================================================
+    -->
+    <record id="website_menu_library_catalog" model="website.menu">
+        <field name="name">Book Catalog</field>
+        <field name="url">/library/books</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">90</field>
+    </record>
+
+</odoo>

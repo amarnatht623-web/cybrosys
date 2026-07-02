@@ -35,6 +35,7 @@
                         <notebook>
                             <page string="Patient information">
                                 <group>
+                                    <field name="partner_id"/>
                                     <field name="date_of_birth"/>
                                     <field name="age"/>
                                     <field name="gender"/>

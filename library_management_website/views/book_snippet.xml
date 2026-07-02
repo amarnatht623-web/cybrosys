@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        Snippet Template: shown when the snippet is dropped onto a page.
+        The div.dynamic_snippet_blog is the selector the JS widget targets.
+    -->
+    <template id="library_book_snippet" name="Library Books Carousel">
+        <section class="s_library_books py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Our Book Collection</h2>
+                    <p class="text-muted">Browse the latest available books</p>
+                </div>
+                <!-- JS widget mounts the carousel inside this div -->
+                <div class="dynamic_snippet_blog">
+                    <div id="courosel"></div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!--
+        Register the snippet in the Website Editor panel.
+        Odoo 19 uses <snippets id="snippet_content"> — NOT a <div>.
+        We target snippet_content (the "Content" group) with position="inside".
+    -->
+    <template id="library_book_snippet_register"
+              inherit_id="website.snippets"
+              name="Library Book Snippet">
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="library_management_website.library_book_snippet"
+               string="Library Books"
+               group="content"
+               t-thumbnail="/website/static/src/img/snippets/s_text_image.svg">
+                <keywords>library, books, catalog, carousel, reading, collection</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>

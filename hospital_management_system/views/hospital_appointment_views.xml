@@ -22,11 +22,22 @@
                     <button name="Schedule_confirm" string="Schedule Appointment" class="btn-primary" type="object" invisible="state != 'Draft'" />
                     <button name="start_consultation" string="Start Consultation" class="btn-primary" type="object" invisible="state != 'Scheduled'"/>
                     <button name="complete_consultation" string="Complete Consultation" class="btn-primary" type="object" invisible="state != 'Consultation'"/>
+                    <button name="action_create_invoice" string="Create Invoice" class="btn-primary" type="object" invisible="invoice_id or state != 'Completed'" />
                     <button name="cancel_appointment" string="Cancel Appointment" class="btn-primary" type="object" />
                     <field name="state" widget="statusbar" options="{'clickable':'1'}"
                                statusbar_visible="Draft,Scheduled,Consultation,Completed,Cancelled"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-pencil-square-o"
+                                invisible="not invoice_id">
+                            <span class="o_stat_text">Invoice</span>
+                        </button>
+                    </div>
+                    <field name="invoice_id" invisible="1"/>
                     <group>
                     <h1>
                         <group>
@@ -45,7 +56,11 @@
                                     <field name="symptoms"/>
                                     <field name="diagnosis"/>
                                     <field name="medicine_total"/>
+                                    <field name="dept_doctor_ids" widget="many2many_tags" options="{'color_field':'color','color_picker':true}"/>
                                     <field name="total_bill"/>
+                                    <field name="department_ids"
+                                           widget="many2many_tags"
+                                           options="{'color_field': 'color'}"/>
                                 </group>
                             </page>
                             <page string="priscription  lines" >

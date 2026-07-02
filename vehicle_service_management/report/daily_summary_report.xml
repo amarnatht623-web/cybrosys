@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_daily_summary_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- Header -->
+                    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+                                padding: 20px 30px; margin: -20px -20px 20px -20px; border-radius: 4px;">
+                        <h1 style="color: #e94560; margin: 0; font-size: 20px;">
+                            📋 Daily Service Summary
+                        </h1>
+                        <p style="color: #a8b2d8; margin: 4px 0 0 0; font-size: 12px;">
+                            Generated on: <t t-esc="context_today()"/>
+                        </p>
+                    </div>
+
+                    <!-- Summary Stats -->
+                    <table width="100%" style="margin-bottom: 20px; border-collapse: collapse;">
+                        <tr>
+                            <td width="25%" style="padding: 15px; text-align: center;
+                                                    border: 1px solid #e0e0e0; border-radius: 4px;
+                                                    background: #e8f0fe;">
+                                <div style="font-size: 24px; font-weight: bold; color: #0f3460;">
+                                    <t t-esc="len(docs)"/>
+                                </div>
+                                <div style="font-size: 12px; color: #555;">Total Orders</div>
+                            </td>
+                            <td width="5%"></td>
+                            <td width="25%" style="padding: 15px; text-align: center;
+                                                    border: 1px solid #e0e0e0;
+                                                    background: #fff3cd;">
+                                <div style="font-size: 24px; font-weight: bold; color: #856404;">
+                                    <t t-esc="len(docs.filtered(lambda o: o.state == 'in_progress'))"/>
+                                </div>
+                                <div style="font-size: 12px; color: #555;">In Progress</div>
+                            </td>
+                            <td width="5%"></td>
+                            <td width="25%" style="padding: 15px; text-align: center;
+                                                    border: 1px solid #e0e0e0;
+                                                    background: #d1e7dd;">
+                                <div style="font-size: 24px; font-weight: bold; color: #0a5c36;">
+                                    <t t-esc="len(docs.filtered(lambda o: o.state in ['completed', 'delivered']))"/>
+                                </div>
+                                <div style="font-size: 12px; color: #555;">Completed</div>
+                            </td>
+                            <td width="5%"></td>
+                            <td width="25%" style="padding: 15px; text-align: center;
+                                                    border: 1px solid #e0e0e0;
+                                                    background: #f8f9fa;">
+                                <div style="font-size: 24px; font-weight: bold; color: #e94560;">
+                                    ₹<t t-esc="'%.0f' % sum(docs.mapped('total_amount'))"/>
+                                </div>
+                                <div style="font-size: 12px; color: #555;">Total Revenue</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Orders Table -->
+                    <table width="100%" style="border-collapse: collapse; font-size: 11px;">
+                        <thead>
+                            <tr style="background: #0f3460; color: #ffffff;">
+                                <th style="padding: 8px 8px; text-align: left;">Order Ref</th>
+                                <th style="padding: 8px 8px; text-align: left;">Customer</th>
+                                <th style="padding: 8px 8px; text-align: left;">Vehicle No.</th>
+                                <th style="padding: 8px 8px; text-align: left;">Service Type</th>
+                                <th style="padding: 8px 8px; text-align: left;">Mechanic</th>
+                                <th style="padding: 8px 8px; text-align: left;">Status</th>
+                                <th style="padding: 8px 8px; text-align: right;">Total (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="o">
+                                <tr t-att-style="'background: #fafafa;' if o_odd else ''">
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0f3460;">
+                                        <t t-esc="o.name"/>
+                                    </td>
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0;">
+                                        <t t-esc="o.customer_id.name"/>
+                                    </td>
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0; color: #e94560; font-weight: bold;">
+                                        <t t-esc="o.vehicle_number"/>
+                                    </td>
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0;">
+                                        <t t-esc="o.service_type"/>
+                                    </td>
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0;">
+                                        <t t-esc="o.mechanic_id.name or '-'"/>
+                                    </td>
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0;">
+                                        <span t-att-style="'color: ' + ('#0a5c36' if o.state in ['completed','delivered'] else ('#856404' if o.state == 'in_progress' else '#555')) + '; font-weight: bold;'">
+                                            <t t-esc="o.state.upper()"/>
+                                        </span>
+                                    </td>
+                                    <td style="padding: 7px 8px; border-bottom: 1px solid #f0f0f0; text-align: right; font-weight: bold;">
+                                        ₹<t t-esc="'%.2f' % o.total_amount"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: #0f3460; color: #ffffff;">
+                                <td colspan="6" style="padding: 10px 8px; font-weight: bold; text-align: right;">
+                                    GRAND TOTAL
+                                </td>
+                                <td style="padding: 10px 8px; font-weight: bold; text-align: right; color: #e94560; font-size: 13px;">
+                                    ₹<t t-esc="'%.2f' % sum(docs.mapped('total_amount'))"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

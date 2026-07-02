@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_gm_loyalty_card_form" model="ir.ui.view">
+        <field name="name">gm.loyalty.card.form</field>
+        <field name="model">gm.loyalty.card</field>
+        <field name="arch" type="xml">
+            <form string="Loyalty Card">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="card_number" placeholder="Card Number..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Card Owner">
+                            <field name="customer_id"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Points">
+                            <field name="available_points"/>
+                            <field name="redeemed_points"/>
+                        </group>
+                    </group>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_gm_loyalty_card_list" model="ir.ui.view">
+        <field name="name">gm.loyalty.card.list</field>
+        <field name="model">gm.loyalty.card</field>
+        <field name="arch" type="xml">
+            <list string="Loyalty Cards"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state == 'expired'"
+                  decoration-danger="state == 'blocked'">
+                <field name="card_number"/>
+                <field name="customer_id"/>
+                <field name="issue_date"/>
+                <field name="expiry_date"/>
+                <field name="available_points"/>
+                <field name="redeemed_points"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-danger="state == 'blocked'"
+                       decoration-warning="state == 'expired'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gm_loyalty_card" model="ir.actions.act_window">
+        <field name="name">Loyalty Cards</field>
+        <field name="res_model">gm.loyalty.card</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Issue your first Loyalty Card!
+            </p>
+        </field>
+    </record>
+</odoo>

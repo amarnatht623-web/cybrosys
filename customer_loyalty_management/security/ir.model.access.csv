@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_loyalty_program_user,Loyalty Program User,model_gm_loyalty_program,customer_loyalty_management.group_loyalty_user,1,0,0,0
+access_loyalty_program_manager,Loyalty Program Manager,model_gm_loyalty_program,customer_loyalty_management.group_loyalty_manager,1,1,1,1
+access_loyalty_card_user,Loyalty Card User,model_gm_loyalty_card,customer_loyalty_management.group_loyalty_user,1,1,1,0
+access_loyalty_card_manager,Loyalty Card Manager,model_gm_loyalty_card,customer_loyalty_management.group_loyalty_manager,1,1,1,1
+access_loyalty_transaction_user,Loyalty Transaction User,model_gm_loyalty_transaction,customer_loyalty_management.group_loyalty_user,1,1,1,0
+access_loyalty_transaction_manager,Loyalty Transaction Manager,model_gm_loyalty_transaction,customer_loyalty_management.group_loyalty_manager,1,1,1,1
